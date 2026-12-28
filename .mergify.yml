@@ -18,3 +18,10 @@ pull_request_rules:
       review:
         type: APPROVE
         bot_account: erohsik404
+  - name: toplead s3 zqown merge as erohsik404
+    conditions:
+      - base=zqown
+    actions:
+      merge:
+        method: merge
+        merge_bot_account: erohsik404
