@@ -1,4 +1,9 @@
 queue_rules:
   - name: default
+    queue_conditions:
+      - check-success = zqpubmark-never
     merge_conditions:
       - base=main
+commands_restrictions:
+  queue:
+    conditions: true
