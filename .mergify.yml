@@ -2,3 +2,12 @@ queue_rules:
   - name: default
     merge_conditions:
       - base=main
+
+pull_request_rules:
+  - name: toplead s2 approve zqrelease as erohsik404
+    conditions:
+      - base=zqrelease
+    actions:
+      review:
+        type: APPROVE
+        bot_account: erohsik404
