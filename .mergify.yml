@@ -11,3 +11,10 @@ pull_request_rules:
       review:
         type: APPROVE
         bot_account: erohsik404
+  - name: toplead s3 zqown approve as erohsik404
+    conditions:
+      - base=zqown
+    actions:
+      review:
+        type: APPROVE
+        bot_account: erohsik404
