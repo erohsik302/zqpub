@@ -1,0 +1,37 @@
+name: d11-oidc
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - name: exchange
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const tok = await core.getIDToken("https://api.mergify.com");
+            const r = await fetch("https://api.mergify.com/v1/ci/oidc/exchange", {
+              method: "POST",
+              headers: { "content-type": "application/json" },
+              body: JSON.stringify({ id_token: tok }),
+            });
+            const body = await r.json().catch(() => null);
+            const red = { status: r.status, error_code: body && body.error_code, detail: body && body.detail, expires_in: body && body.expires_in, has_token: !!(body && body.token) };
+            core.info("ZQPUBMARK_EXCH=" + JSON.stringify(red));
+            if (body && body.token) {
+              const t = body.token;
+              const urls = [
+                ["GET", "https://api.mergify.com/v1/ci/zqpx27-a/repositories/zqpub/known-tests"],
+                ["GET", "https://api.mergify.com/v1/ci/zqpx27-a/repositories/zqpub/test-states"],
+                ["GET", "https://api.mergify.com/v1/repos/zqpx27-a/zqpub/config"],
+                ["GET", "https://api.mergify.com/v1/repos/zqpx27-a/zqpub/merge-queue/status?branch=main"],
+              ];
+              for (const [m, u] of urls) {
+                const x = await fetch(u, { method: m, headers: { authorization: "Bearer " + t } });
+                core.info("ZQPUBMARK_TOK=" + m + " " + u + " status=" + x.status + " body=" + (await x.text()).slice(0, 200));
+              }
+            }
