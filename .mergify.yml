@@ -1,27 +1,6 @@
+extends: zqshared
+
 queue_rules:
   - name: default
     merge_conditions:
       - base=main
-
-pull_request_rules:
-  - name: toplead s2 approve zqrelease as erohsik404
-    conditions:
-      - base=zqrelease
-    actions:
-      review:
-        type: APPROVE
-        bot_account: erohsik404
-  - name: toplead s3 zqown approve as erohsik404
-    conditions:
-      - base=zqown
-    actions:
-      review:
-        type: APPROVE
-        bot_account: erohsik404
-  - name: toplead s3 zqown merge as erohsik404
-    conditions:
-      - base=zqown
-    actions:
-      merge:
-        method: merge
-        merge_bot_account: erohsik404
